@@ -1,0 +1,32 @@
+{
+  "name": "shopstream-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShopStream - event-driven e-commerce backend (Node.js + TypeScript + Express + KafkaJS)",
+  "type": "module",
+  "scripts": {
+    "topics": "tsx --disable-warning=TimeoutNegativeWarning src/scripts/create-topics.ts",
+    "order": "tsx watch --disable-warning=TimeoutNegativeWarning src/order-service/index.ts",
+    "payment": "tsx watch --disable-warning=TimeoutNegativeWarning src/payment-service/index.ts",
+    "inventory": "tsx watch --disable-warning=TimeoutNegativeWarning src/inventory-service/index.ts",
+    "notification": "tsx watch --disable-warning=TimeoutNegativeWarning src/notification-service/index.ts",
+    "analytics": "tsx watch --disable-warning=TimeoutNegativeWarning src/analytics-service/index.ts",
+    "all": "concurrently -n order,payment,inventory,notify,analytics -c blue,magenta,green,yellow,cyan \"npm:order\" \"npm:payment\" \"npm:inventory\" \"npm:notification\" \"npm:analytics\"",
+    "load": "tsx --disable-warning=TimeoutNegativeWarning src/scripts/load-test.ts",
+    "replay-dlq": "tsx --disable-warning=TimeoutNegativeWarning src/scripts/replay-dlq.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "kafkajs": "^2.2.4"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.2.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
